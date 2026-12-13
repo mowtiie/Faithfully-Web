@@ -1,17 +1,17 @@
 export const MOCK_CHAPTERS = [
     { id: 'mock-ch-1', title: 'How it started',
-      description: 'The very first pages of us — sample chapter.', order: 0 },
+      description: 'The very first pages of us. Sample chapter.', order: 0 },
     { id: 'mock-ch-2', title: 'Little everyday things',
-      description: 'Notes about the small moments — sample chapter.', order: 1 },
+      description: 'Notes about the small moments. Sample chapter.', order: 1 },
     { id: 'mock-ch-3', title: 'For the quiet days',
-      description: 'Words to come back to — sample chapter.', order: 2 }
+      description: 'Words to come back to. Sample chapter.', order: 2 }
 ];
 
 export const MOCK_CARDS = [
     { id: 'mock-c-1', chapterId: 'mock-ch-1', order: 0,
       title: 'A sample first letter',
       dateLabel: 'Sample',
-      message: 'This is what a real letter looks like on this site — but the actual words in here are only visible to the person these letters were written for. Sign in to see the real ones. 🌻' },
+      message: 'This is what a real letter looks like on this site, but the actual words in here are only visible to the person these letters were written for. Sign in to see the real ones. 🌻' },
     { id: 'mock-c-2', chapterId: 'mock-ch-1', order: 1,
       title: 'Just an example',
       dateLabel: 'Sample',
@@ -19,15 +19,15 @@ export const MOCK_CARDS = [
     { id: 'mock-c-3', chapterId: 'mock-ch-2', order: 0,
       title: 'Sample about coffee mornings',
       dateLabel: 'Sample',
-      message: 'A real letter might tell a small story, share an inside joke, or say something that only makes sense to the two people it lives between. This is not that letter — this is just a placeholder. 🌻' },
+      message: 'A real letter might tell a small story, share an inside joke, or say something that only makes sense to the two people it lives between. This is not that letter. This is just a placeholder. 🌻' },
     { id: 'mock-c-4', chapterId: 'mock-ch-2', order: 1,
       title: 'Sample about rainy days',
       dateLabel: 'Sample',
-      message: 'The chapters help group letters into moods and moments. This one belongs to the "everyday things" chapter. Nothing to see here — just a demo. 🩷' },
+      message: 'The chapters help group letters into moods and moments. This one belongs to the "everyday things" chapter. Nothing to see here, just a demo. 🩷' },
     { id: 'mock-c-5', chapterId: 'mock-ch-3', order: 0,
       title: 'A sample for the quiet days',
       dateLabel: 'Sample',
-      message: 'Not every letter is meant to be exciting — some are just gentle reminders that someone is thinking of you. This is a placeholder version of one of those. 🌻' }
+      message: 'Not every letter is meant to be exciting. Some are just gentle reminders that someone is thinking of you. This is a placeholder version of one of those. 🌻' }
 ];
 
 export const MOCK_VOICE_PLAYERS = { 'mock-a': '🐝', 'mock-b': '🌻' };

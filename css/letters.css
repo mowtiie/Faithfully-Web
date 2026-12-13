@@ -29,20 +29,18 @@
 }
 
 .chapter-eyebrow {
-    font-size: 12px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 2px;
+    font-family: var(--font-display);
+    font-size: var(--fs-sm);
+    font-style: italic;
     color: var(--text-muted);
 }
 
 .chapter-title {
-    font-family: var(--font-hand);
-    font-size: clamp(40px, 6vw, 58px);
-    font-weight: 400;
-    line-height: 1.1;
-    padding-top: 8px;
-    color: var(--hand);
+    font-family: var(--font-display);
+    font-size: clamp(28px, 4.5vw, 36px);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--heading);
 }
 
 .chapter-meta {
@@ -54,7 +52,7 @@
 }
 
 .chapter-count {
-    font-size: 12px;
+    font-size: var(--fs-xs);
     font-weight: 600;
     color: var(--text-muted);
     background: var(--surface-sunken);
@@ -76,7 +74,7 @@
 .chapter-description {
     margin: 14px 4px 0;
     font-family: var(--font-display);
-    font-size: 16px;
+    font-size: var(--fs-md);
     font-style: italic;
     line-height: 1.6;
     color: var(--text-muted);
@@ -98,7 +96,6 @@
 
 .letter-card {
     position: relative;
-    overflow: hidden;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -106,59 +103,35 @@
     width: 100%;
     padding: 28px 24px 22px;
     text-align: left;
-    background: var(--surface-raised);
+    background: var(--paper-surface);
     border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-sm);
+    border-radius: var(--radius-md);
+    box-shadow: var(--paper-shadow);
     color: var(--text);
     font: inherit;
     cursor: pointer;
-    animation: cardAppear 0.5s var(--ease-out) backwards;
-    transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s var(--ease);
+    transition: border-color 0.2s var(--ease);
 }
 
-.cards-grid.no-anim .letter-card { animation: none; }
-
-.letter-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 3px;
-    background: var(--accent);
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.35s var(--ease);
-}
-
-.letter-card:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-md);
-    border-color: var(--border-strong);
-}
-
-.letter-card:hover::before { transform: scaleX(1); }
+.letter-card:hover { border-color: var(--accent); }
 
 .letter-date {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
+    font-family: var(--font-display);
+    font-size: var(--fs-xs);
+    font-style: italic;
     color: var(--navy);
-    background: var(--navy-soft);
-    border-radius: var(--radius-pill);
-    padding: 3px 10px;
 }
 
 .letter-title {
     font-family: var(--font-display);
-    font-size: 22px;
+    font-size: var(--fs-lg);
     font-weight: 700;
     line-height: 1.25;
     color: var(--heading);
 }
 
 .letter-excerpt {
-    font-size: 15px;
+    font-size: var(--fs-sm);
     line-height: 1.65;
     color: var(--text-muted);
     display: -webkit-box;
@@ -171,7 +144,7 @@
 .letter-more {
     margin-top: auto;
     padding-top: 6px;
-    font-size: 13px;
+    font-size: var(--fs-xs);
     font-weight: 600;
     color: var(--heading);
 }
@@ -200,16 +173,7 @@
     color: var(--text-muted);
 }
 
-.empty-state::before {
-    content: '💝';
-    display: block;
-    font-size: 64px;
-    margin-bottom: 18px;
-    animation: pulse 2.4s ease-in-out infinite;
-}
-
-.empty-state.small { font-size: 16px; padding: 36px 20px; }
-.empty-state.small::before { font-size: 40px; margin-bottom: 10px; }
+.empty-state.small { font-size: var(--fs-md); padding: 36px 20px; }
 
 @media (max-width: 480px) {
     .cards-grid { grid-template-columns: 1fr; }

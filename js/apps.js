@@ -61,7 +61,7 @@ function renderApps(apps, builtIn) {
             : `<span class="app-icon-emoji">${escapeHtml(fallback)}</span>`;
 
         return `
-            <article class="app-card" style="animation-delay:${i * 0.08}s">
+            <article class="app-card">
                 <div class="app-card-top">
                     <div class="app-icon">${iconHtml}</div>
                     <div class="app-info">
@@ -76,12 +76,10 @@ function renderApps(apps, builtIn) {
                 <div class="app-actions">
                     ${download ? `
                     <a href="${escapeAttr(download)}" class="app-btn app-btn-primary" download>
-                        <span class="app-btn-icon" aria-hidden="true">⬇️</span>
                         <span>Download</span>
                     </a>` : ''}
                     ${source ? `
                     <a href="${escapeAttr(source)}" class="app-btn app-btn-secondary" target="_blank" rel="noopener">
-                        <span class="app-btn-icon" aria-hidden="true">🔗</span>
                         <span>Source</span>
                     </a>` : ''}
                 </div>

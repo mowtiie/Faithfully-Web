@@ -3,7 +3,7 @@ import { db } from './firebase.js';
 
 const HOME_MOCK = {
     title:            "To Someone Special.",
-    subtitle:         "A quiet place made just for you — letters, memories, and countdowns for the moments ahead. 🌻",
+    subtitle:         "A quiet place made just for you: letters, memories, and countdowns for the moments ahead. 🌻",
     countdownLabel:   "Counting down to something wonderful 🎂",
     countdownFinish:  "Something wonderful is here! 🎉",
     anniversaryLabel: "Days on this journey 💛",

@@ -90,7 +90,9 @@ async function submitLogin(e) {
 function renderAuthButton(mode) {
     const authed = mode === 'authed';
     document.getElementById('authBtnIcon').textContent = authed ? '👤' : '🔒';
-    document.getElementById('authBtn').setAttribute('aria-label', authed ? 'Signed in — tap to sign out' : 'Sign in');
+    const label = authed ? 'Sign out' : 'Sign in';
+    document.getElementById('authLabel').textContent = label;
+    document.getElementById('authBtn').setAttribute('aria-label', label);
 }
 
 export function initLogin() {

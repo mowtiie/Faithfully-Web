@@ -141,9 +141,9 @@ function updateUI() {
     }
 
     if (!loaded)          el.statusText.textContent = '';
-    else if (!authed)     el.statusText.textContent = 'Demo mode — sign in to draw together.';
+    else if (!authed)     el.statusText.textContent = 'Demo mode. Sign in to draw together.';
     else if (!boardReady) el.statusText.textContent = 'Loading the paper…';
-    else if (mine)        el.statusText.textContent = last ? 'Your turn — add something, then tap Done.' : 'Your turn — start the drawing!';
+    else if (mine)        el.statusText.textContent = last ? 'Your turn. Add something, then tap Done.' : 'Your turn. Start the drawing!';
     else                  el.statusText.textContent = `Waiting for ${emojiFor(otherUid())} to draw…`;
 
     el.board.classList.toggle('is-locked', !mine);
@@ -169,7 +169,7 @@ function stopListening() {
 
 function onListenError(err) {
     console.error(err);
-    setNote('Could not load the drawing.');
+    setNote('The drawing didn’t load. Check your connection and refresh the page.');
 }
 
 export function loadDraw() {
@@ -214,7 +214,7 @@ async function submitTurn() {
 
     const strokes = pending.map(toStored);
     if (JSON.stringify(strokes).length > MAX_TURN_BYTES) {
-        setNote('That is a lot of drawing for one turn — undo a little.');
+        setNote('That is a lot of drawing for one turn. Undo a little.');
         return;
     }
 

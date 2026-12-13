@@ -1,13 +1,12 @@
 body.demo-mode .letter-card::after,
 body.demo-mode .reader-paper::after {
-    content: 'SAMPLE';
+    content: 'Sample';
     position: absolute;
     top: 14px;
     right: 14px;
     font-family: var(--font-body);
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 700;
-    letter-spacing: 1.5px;
     color: var(--heading);
     background: var(--accent-soft);
     border: 1px solid var(--border-strong);
@@ -17,15 +16,15 @@ body.demo-mode .reader-paper::after {
     pointer-events: none;
 }
 
-body.demo-mode .voice-clip::after {
-    content: 'SAMPLE';
+body.demo-mode .voice-clip::after,
+body.demo-mode .latest-item::after {
+    content: 'Sample';
     position: absolute;
     top: 12px;
     right: 14px;
     font-family: var(--font-body);
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 700;
-    letter-spacing: 1.5px;
     color: var(--heading);
     background: var(--accent-soft);
     border: 1px solid var(--border-strong);
@@ -42,14 +41,13 @@ body.demo-mode .reader-paper::after {
 }
 
 body.demo-mode .gallery-item::after {
-    content: 'SAMPLE';
+    content: 'Sample';
     position: absolute;
     top: 8px;
     right: 8px;
     font-family: var(--font-body);
     font-size: 9px;
     font-weight: 700;
-    letter-spacing: 1px;
     color: var(--on-scrim);
     background: var(--scrim-strong);
     padding: 3px 7px;

@@ -80,7 +80,7 @@ export function loadLetters() {
                     }));
             });
         }, err => {
-            container.innerHTML = '<div class="empty-state">Could not load letters. Check Firestore rules.</div>';
+            container.innerHTML = '<div class="empty-state">Letters didn\'t load. Check your connection and refresh the page.</div>';
             console.error(err);
         });
 }
@@ -127,10 +127,10 @@ function buildChapterElement(chapter, number) {
         ${chapter.description
             ? `<p class="chapter-description">${escapeHtml(chapter.description)}</p>`
             : ''}
-        ${isAdmin ? chapterBarHtml(chapter.id, number - 1, chapterList.length) : ''}
         <div class="cards-grid chapter-cards" id="${escapeAttr(gridId)}">
             <div class="skeleton skeleton-card"></div>
         </div>
+        ${isAdmin ? chapterBarHtml(chapter.id, number - 1, chapterList.length) : ''}
     `;
     return el;
 }
@@ -146,18 +146,13 @@ function renderChapterCards(grid, cards, chapterId) {
     const countEl = document.getElementById('count-' + chapterId);
     if (countEl) countEl.textContent = cards.length === 1 ? '1 letter' : cards.length + ' letters';
 
-    const firstRender = !grid.dataset.rendered;
-    grid.dataset.rendered = '1';
-    grid.classList.toggle('no-anim', !firstRender);
-
     if (cards.length === 0) {
         grid.innerHTML = '<div class="empty-state small">No letters in this chapter yet.</div>';
     } else {
         grid.innerHTML = cards.map((card, index) => {
             const button = `
                 <button type="button" class="letter-card"
-                        data-chapter="${escapeAttr(chapterId)}" data-index="${index}"
-                        style="animation-delay:${index * 0.06}s">
+                        data-chapter="${escapeAttr(chapterId)}" data-index="${index}">
                     ${card.dateLabel ? `<span class="letter-date">${escapeHtml(card.dateLabel)}</span>` : ''}
                     <span class="letter-title">${escapeHtml(card.title)}</span>
                     <span class="letter-excerpt">${escapeHtml(letterExcerpt(card.message))}</span>

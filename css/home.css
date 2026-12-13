@@ -6,10 +6,15 @@
 }
 
 .home-hero > * {
-    animation: sectionIn 0.9s var(--ease-out) backwards;
+    animation: heroIn 0.9s var(--ease-out) backwards;
 }
 .home-hero > :nth-child(2) { animation-delay: 0.08s; }
 .home-hero > :nth-child(3) { animation-delay: 0.16s; }
+
+@keyframes heroIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
 
 .hero-sun {
     font-size: 40px;
@@ -28,7 +33,8 @@
 }
 
 .subtitle {
-    max-width: 46ch;
+    max-width: 54ch;
+    text-wrap: balance;
     margin: 0 auto;
     font-family: var(--font-display);
     font-size: clamp(17px, 2.2vw, 22px);
@@ -64,152 +70,150 @@
 }
 
 .home-stats {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 20px;
-    max-width: 1000px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-width: 640px;
     margin: 0 auto;
+    text-align: center;
 }
 
-@media (min-width: 900px) {
-    .home-stats {
-        grid-template-columns: 1fr 1.2fr;
-        align-items: stretch;
-    }
-}
-
-.anniversary-wrapper,
-.countdown-wrapper {
-    position: relative;
-    overflow: hidden;
+.anniversary-wrapper {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 36px 24px;
-    background: var(--surface-raised);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-md);
-}
-
-.anniversary-wrapper > *,
-.countdown-wrapper > * {
-    position: relative;
-}
-
-.anniversary-wrapper::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(circle at 50% 0%, var(--accent-soft), transparent 68%);
-    pointer-events: none;
 }
 
 .anniversary-label,
 .countdown-label {
     font-family: var(--font-display);
-    font-size: clamp(16px, 2vw, 19px);
+    font-size: var(--fs-md);
     font-style: italic;
     color: var(--text-muted);
-    margin-bottom: 14px;
 }
 
 .anniversary-number {
     font-family: var(--font-hand);
-    font-size: clamp(96px, 15vw, 150px);
-    line-height: 1.25;
-    padding-top: 18px;
+    font-size: clamp(116px, 18vw, 164px);
+    line-height: 1.1;
+    padding-top: 14px;
+    margin-bottom: -0.22em;
     color: var(--hand);
     text-shadow: 0 2px 30px var(--accent-soft);
 }
 
 .anniversary-unit {
-    margin-top: 10px;
-    font-size: 12px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 2.5px;
-    color: var(--text-muted);
+    font-family: var(--font-display);
+    font-size: var(--fs-lg);
+    font-style: italic;
+    color: var(--heading);
 }
 
-.countdown-label { margin-bottom: 22px; }
+.countdown-wrapper {
+    padding: 16px 20px;
+    background: var(--panel-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+}
 
 .countdown-blocks {
     display: flex;
-    align-items: center;
+    flex-wrap: wrap;
+    align-items: baseline;
     justify-content: center;
-    gap: 4px;
-    width: 100%;
+    gap: 4px 18px;
+    margin-top: 6px;
 }
 
 .countdown-block {
-    flex: 1;
-    min-width: 0;
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 16px 4px 12px;
-    background: var(--surface-sunken);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-md);
+    align-items: baseline;
+    gap: 5px;
 }
 
 .countdown-num {
     font-family: var(--font-display);
-    font-size: clamp(26px, 5.5vw, 42px);
+    font-size: var(--fs-xl);
     font-weight: 700;
-    line-height: 1;
+    line-height: 1.2;
     color: var(--heading);
     font-variant-numeric: tabular-nums;
 }
 
 .countdown-unit {
-    margin-top: 6px;
-    font-size: 11px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 1.2px;
+    font-size: var(--fs-xs);
     color: var(--text-muted);
 }
 
-.countdown-sep {
-    flex: 0 0 auto;
-    font-size: 22px;
-    font-weight: 700;
-    line-height: 1;
-    margin-bottom: 18px;
-    color: var(--border-strong);
+.countdown-birthday {
+    font-family: var(--font-display);
+    font-size: var(--fs-xl);
+    font-style: italic;
+    color: var(--hand);
 }
 
-.countdown-birthday {
-    font-family: var(--font-hand);
-    font-size: clamp(40px, 7vw, 60px);
-    line-height: 1.1;
-    color: var(--hand);
-    animation: pulse 2s ease-in-out infinite;
+.home-latest {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    max-width: 640px;
+    margin: 24px auto 0;
+}
+
+.latest-item {
+    position: relative;
+    flex: 1 1 260px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 14px 18px;
+    background: var(--paper-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--paper-shadow);
+    color: var(--text);
+    text-decoration: none;
+    transition: border-color 0.2s var(--ease);
+}
+
+.latest-item:hover { border-color: var(--accent); }
+.latest-item[hidden] { display: none; }
+
+.latest-label {
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+}
+
+.latest-title {
+    overflow: hidden;
+    font-family: var(--font-display);
+    font-size: var(--fs-md);
+    font-weight: 700;
+    color: var(--heading);
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 @media (max-width: 600px) {
     .home-hero { padding: 72px 20px 24px; }
     .home-hero h1 { margin-bottom: 12px; }
-    .anniversary-wrapper { padding: 24px 20px; }
-    .anniversary-number { font-size: 84px; }
-}
-
-@media (max-width: 380px) {
-    .countdown-sep { display: none; }
+    .countdown-wrapper { padding: 14px 12px; }
+    .countdown-blocks { column-gap: 10px; }
+    .countdown-num { font-size: var(--fs-lg); }
 }
 
 .home-hero h1,
 .home-hero .subtitle,
-.home-stats {
+.home-stats,
+.home-latest {
     transition: opacity 0.5s var(--ease);
 }
 
 body.home-pending .home-hero h1,
 body.home-pending .home-hero .subtitle,
-body.home-pending .home-stats {
+body.home-pending .home-stats,
+body.home-pending .home-latest {
     opacity: 0;
 }

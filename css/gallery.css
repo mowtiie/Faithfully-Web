@@ -30,15 +30,10 @@
     box-shadow: var(--shadow-sm);
     cursor: pointer;
     font: inherit;
-    animation: cardAppear 0.5s var(--ease-out) backwards;
-    transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s var(--ease);
+    transition: border-color 0.2s var(--ease);
 }
 
-.gallery-item:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-md);
-    border-color: var(--border-strong);
-}
+.gallery-item:hover { border-color: var(--accent); }
 
 .gallery-skeleton {
     width: 100%;

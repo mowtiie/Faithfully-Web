@@ -72,7 +72,7 @@ function clipHtml(clip) {
         </button>
         <div class="voice-body">
             ${caption}
-            <div class="voice-track" data-action="seek" role="progressbar" aria-label="Playback progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="voice-track" data-action="seek" role="slider" tabindex="-1" aria-disabled="true" aria-label="Playback position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
                 <span class="voice-fill"></span>
             </div>
             <p class="voice-meta">
@@ -108,8 +108,14 @@ function syncRow(row) {
     const pct    = total > 0 ? Math.min(100, (played / total) * 100) : 0;
 
     row.querySelector('.voice-fill').style.width = pct + '%';
-    row.querySelector('.voice-track').setAttribute('aria-valuenow', String(Math.round(pct)));
-    row.querySelector('.voice-time').textContent = `${formatClock(played)} / ${formatClock(total)}`;
+    const time     = `${formatClock(played)} / ${formatClock(total)}`;
+    const seekable = state === 'playing' || state === 'paused';
+    const track    = row.querySelector('.voice-track');
+    track.tabIndex = seekable ? 0 : -1;
+    track.setAttribute('aria-disabled', String(!seekable));
+    track.setAttribute('aria-valuenow', String(Math.round(pct)));
+    track.setAttribute('aria-valuetext', time);
+    row.querySelector('.voice-time').textContent = time;
 }
 
 function syncAll() {
@@ -174,15 +180,38 @@ async function togglePlay(id) {
     }
 }
 
-function seek(id, event) {
-    if (!current || current.id !== id || (current.state !== 'playing' && current.state !== 'paused')) return;
+function seekableTotal(id) {
+    if (!current || current.id !== id || (current.state !== 'playing' && current.state !== 'paused')) return 0;
     const clip = clips.find(c => c.id === id);
-    const total = clip ? totalFor(clip) : 0;
+    return clip ? totalFor(clip) : 0;
+}
+
+function seek(id, event) {
+    const total = seekableTotal(id);
     if (!total) return;
 
     const rect = event.currentTarget.getBoundingClientRect();
     const ratio = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
     audio.currentTime = ratio * total;
+    syncCurrent();
+}
+
+function seekByKey(id, e) {
+    const total = seekableTotal(id);
+    if (!total) return;
+
+    const targets = {
+        ArrowLeft:  audio.currentTime - 5,
+        ArrowDown:  audio.currentTime - 5,
+        ArrowRight: audio.currentTime + 5,
+        ArrowUp:    audio.currentTime + 5,
+        Home:       0,
+        End:        total
+    };
+    if (!(e.key in targets)) return;
+
+    e.preventDefault();
+    audio.currentTime = Math.min(total, Math.max(0, targets[e.key]));
     syncCurrent();
 }
 
@@ -203,15 +232,15 @@ function visibleClips() {
 }
 
 function renderTools() {
-    const tools  = document.getElementById('voiceTools');
     const chips  = document.getElementById('voiceChips');
     const uids   = senders();
 
     if (filterUid !== 'all' && !uids.includes(filterUid)) filterUid = 'all';
 
-    tools.hidden = false;
     chips.hidden = uids.length < 2;
-    document.getElementById('voiceSort').value = sortKey;
+    const sort = document.getElementById('voiceSort');
+    sort.hidden = false;
+    sort.value = sortKey;
 
     const chip = (uid, label, count, name) => `<button type="button" class="voice-chip" data-uid="${escapeAttr(uid)}"
         aria-pressed="${filterUid === uid}" aria-label="${escapeAttr(name)}, ${count}">${escapeHtml(label)} <span class="voice-chip-count">${count}</span></button>`;
@@ -228,13 +257,13 @@ function renderClips() {
     renderTools();
 
     if (clips.length === 0) {
-        container.innerHTML = '<li class="voice-empty">No recordings yet. Tap Record to say something. 🎙️</li>';
+        container.innerHTML = '<li class="voice-empty">No recordings yet. Tap Record to say something.</li>';
         return;
     }
 
     const visible = visibleClips();
     if (visible.length === 0) {
-        container.innerHTML = '<li class="voice-empty">Nothing from this sender yet. 🎙️</li>';
+        container.innerHTML = '<li class="voice-empty">Nothing from this sender yet.</li>';
         return;
     }
 
@@ -263,7 +292,9 @@ export function loadVoice() {
     clips   = [];
     players = {};
     clipsLoaded = false;
-    container.innerHTML = '<li class="voice-empty">Loading recordings… 🎙️</li>';
+    document.getElementById('voiceChips').hidden = true;
+    document.getElementById('voiceSort').hidden = true;
+    container.innerHTML = '<li class="voice-empty">Loading recordings…</li>';
 
     playersUnsub = db.collection('settings').doc('draw').onSnapshot(snap => {
         players = (snap.exists && snap.data().players) || {};
@@ -277,7 +308,7 @@ export function loadVoice() {
             clipsLoaded = true;
             renderClips();
         }, err => {
-            container.innerHTML = '<li class="voice-empty">Could not load recordings.</li>';
+            container.innerHTML = '<li class="voice-empty">Recordings didn\'t load. Check your connection and refresh the page.</li>';
             console.error(err);
         });
 }
@@ -334,6 +365,11 @@ export function initVoice() {
 
         if (hit.dataset.action === 'play') togglePlay(row.dataset.id);
         else if (hit.dataset.action === 'seek') seek(row.dataset.id, { currentTarget: hit, clientX: e.clientX });
+    });
+
+    container.addEventListener('keydown', e => {
+        const track = e.target.closest('.voice-track');
+        if (track) seekByKey(track.closest('.voice-clip').dataset.id, e);
     });
 
     audio.addEventListener('playing', () => {

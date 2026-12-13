@@ -30,20 +30,14 @@
                 dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
             } catch (e) {}
             if (dark) document.body.classList.add('dark-mode');
+            var collapsed = null;
+            try { collapsed = localStorage.getItem('drawerCollapsed'); } catch (e) {}
+            if (collapsed === null) collapsed = String(window.matchMedia('(min-width: 769px) and (max-width: 1000px)').matches);
+            if (collapsed === 'true') document.body.classList.add('drawer-collapsed');
         })();
     </script>
 
     <div class="hearts-bg" id="heartsBackground"></div>
-
-    <div class="top-controls">
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-            <span class="theme-icon">🌙</span>
-        </button>
-
-        <button class="auth-btn" id="authBtn" aria-label="Sign in">
-            <span id="authBtnIcon">🔒</span>
-        </button>
-    </div>
 
     <div class="login-overlay" id="loginOverlay" role="dialog" aria-modal="true" aria-labelledby="loginTitle" aria-hidden="true">
         <button class="login-close" type="button" aria-label="Close sign in">✕</button>
@@ -101,40 +95,52 @@
 
         <aside class="side-drawer">
             <div class="drawer-brand">
-                <span class="drawer-heart">🌻</span>
+                <span class="drawer-heart" aria-hidden="true">🌻</span>
                 <span class="drawer-name">Hers</span>
+                <button class="drawer-collapse-btn" id="drawerCollapseBtn" aria-label="Collapse sidebar" aria-expanded="true">
+                    <span class="drawer-collapse-icon" aria-hidden="true">‹</span>
+                </button>
             </div>
-            <nav class="drawer-nav">
-                <button class="nav-btn active" data-section="home" title="Home">
+            <nav class="drawer-nav" aria-label="Sections">
+                <button class="nav-btn active" data-section="home">
                     <span class="nav-icon">🏠</span>
                     <span class="nav-label">Home</span>
                 </button>
-                <button class="nav-btn" data-section="letters" title="Letters">
+                <button class="nav-btn" data-section="letters">
                     <span class="nav-icon">💌</span>
                     <span class="nav-label">Letters</span>
                 </button>
-                <button class="nav-btn" data-section="apps" title="Apps">
-                    <span class="nav-icon">📱</span>
-                    <span class="nav-label">Apps</span>
-                </button>
-                <button class="nav-btn" data-section="gallery" title="Gallery">
-                    <span class="nav-icon">🐱</span>
-                    <span class="nav-label">Gallery</span>
-                </button>
-                <button class="nav-btn" data-section="draw" title="Draw">
-                    <span class="nav-icon">🎨</span>
-                    <span class="nav-label">Draw</span>
-                </button>
-                <button class="nav-btn" data-section="voice" title="Voice">
+                <button class="nav-btn" data-section="voice">
                     <span class="nav-icon">🎙️</span>
                     <span class="nav-label">Voice</span>
                 </button>
+                <button class="nav-btn" data-section="draw">
+                    <span class="nav-icon">🎨</span>
+                    <span class="nav-label">Draw</span>
+                </button>
+                <button class="nav-btn" data-section="gallery">
+                    <span class="nav-icon">🐱</span>
+                    <span class="nav-label">Gallery</span>
+                </button>
+                <button class="nav-btn" data-section="apps">
+                    <span class="nav-icon">📱</span>
+                    <span class="nav-label">Apps</span>
+                </button>
             </nav>
-            <button class="drawer-collapse-btn" id="drawerCollapseBtn" aria-label="Toggle sidebar">
-                <span class="drawer-collapse-icon">‹</span>
-            </button>
             <div class="drawer-footer">made with 🩵</div>
         </aside>
+
+        <div class="top-controls">
+            <button class="theme-toggle" id="themeToggle" aria-label="Switch to dark theme">
+                <span class="theme-icon">🌙</span>
+                <span class="control-label" id="themeLabel">Dark theme</span>
+            </button>
+
+            <button class="auth-btn" id="authBtn" aria-label="Sign in">
+                <span id="authBtnIcon">🔒</span>
+                <span class="control-label" id="authLabel">Sign in</span>
+            </button>
+        </div>
 
         <main class="main-content">
 
@@ -142,39 +148,34 @@
                 <header class="home-hero">
                     <div class="hero-sun" aria-hidden="true">🌻</div>
                     <h1 id="homeTitle">To Someone Special.</h1>
-                    <p class="subtitle" id="homeSubtitle">A quiet place made just for you — letters, memories, and countdowns for the moments ahead. 🌻</p>
+                    <p class="subtitle" id="homeSubtitle">A quiet place made just for you: letters, memories, and countdowns for the moments ahead. 🌻</p>
                 </header>
                 <div class="container">
                     <div class="home-stats">
                         <div class="anniversary-wrapper">
-                            <button type="button" class="admin-btn card-edit" id="editCounterBtn" aria-label="Edit the counter" hidden>Edit</button>
                             <div class="anniversary-label" id="anniversaryLabel">Days on this journey 💛</div>
                             <div class="anniversary-number" id="anniversaryDays">--</div>
                             <div class="anniversary-unit" id="anniversaryUnit">days so far</div>
                         </div>
 
                         <div class="countdown-wrapper">
-                            <button type="button" class="admin-btn card-edit" id="editCountdownBtn" aria-label="Edit the countdown" hidden>Edit</button>
                             <div class="countdown-label" id="countdownLabel">Counting down to something wonderful 🎂</div>
                             <div class="countdown-blocks" id="countdownBlocks">
                                 <div class="countdown-block">
                                     <span class="countdown-num" id="cd-days">--</span>
                                     <span class="countdown-unit">days</span>
                                 </div>
-                                <div class="countdown-sep" aria-hidden="true">:</div>
                                 <div class="countdown-block">
                                     <span class="countdown-num" id="cd-hours">--</span>
                                     <span class="countdown-unit">hours</span>
                                 </div>
-                                <div class="countdown-sep" aria-hidden="true">:</div>
                                 <div class="countdown-block">
                                     <span class="countdown-num" id="cd-minutes">--</span>
-                                    <span class="countdown-unit">mins</span>
+                                    <span class="countdown-unit">min</span>
                                 </div>
-                                <div class="countdown-sep" aria-hidden="true">:</div>
                                 <div class="countdown-block">
                                     <span class="countdown-num" id="cd-seconds">--</span>
-                                    <span class="countdown-unit">secs</span>
+                                    <span class="countdown-unit">sec</span>
                                 </div>
                             </div>
                             <div class="countdown-birthday" id="countdownBirthday" style="display:none;">
@@ -182,7 +183,19 @@
                             </div>
                         </div>
                     </div>
+                    <div class="home-latest" id="homeLatest">
+                        <a class="latest-item" id="latestLetter" href="#letters" hidden>
+                            <span class="latest-label">Newest letter</span>
+                            <span class="latest-title"></span>
+                        </a>
+                        <a class="latest-item" id="latestVoice" href="#voice" hidden>
+                            <span class="latest-label">Newest voice message</span>
+                            <span class="latest-title"></span>
+                        </a>
+                    </div>
                     <div class="admin-row admin-row-center">
+                        <button type="button" class="admin-btn" id="editCounterBtn" hidden>Edit counter</button>
+                        <button type="button" class="admin-btn" id="editCountdownBtn" hidden>Edit countdown</button>
                         <button type="button" class="admin-btn" id="backupBtn" hidden>Backup &amp; restore</button>
                     </div>
                 </div>
@@ -190,12 +203,12 @@
 
             <section class="page-section" id="section-letters">
                 <header class="section-header">
-                    <h2 class="section-title">💌 Letters</h2>
+                    <h2 class="section-title">Letters</h2>
                     <p class="section-subtitle">Words written from the heart, chapter by chapter.</p>
                 </header>
                 <div class="container">
                     <div class="admin-row">
-                        <button type="button" class="admin-btn admin-btn-primary" id="addChapterBtn" hidden>＋ New chapter</button>
+                        <button type="button" class="admin-btn" id="addChapterBtn" hidden>＋ New chapter</button>
                     </div>
                     <div id="chaptersContainer">
                         <div class="chapter-block" aria-hidden="true">
@@ -212,12 +225,12 @@
 
             <section class="page-section" id="section-apps">
                 <header class="section-header">
-                    <h2 class="section-title">📱 Apps</h2>
+                    <h2 class="section-title">Apps</h2>
                     <p class="section-subtitle">Little things I built, just for you.</p>
                 </header>
                 <div class="container">
                     <div class="admin-row">
-                        <button type="button" class="admin-btn admin-btn-primary" id="addAppBtn" hidden>＋ Add app</button>
+                        <button type="button" class="admin-btn" id="addAppBtn" hidden>＋ Add app</button>
                     </div>
                     <p class="admin-note" id="importAppsRow" hidden>
                         <span>These are the built-in apps. Save them to edit them here.</span>
@@ -230,22 +243,22 @@
 
             <section class="page-section" id="section-gallery">
                 <header class="section-header">
-                    <h2 class="section-title">🐱 Gallery</h2>
+                    <h2 class="section-title">Gallery</h2>
                     <p class="section-subtitle">A collection of cat photos, curated for you.</p>
                 </header>
                 <div class="container">
                     <div class="admin-row">
-                        <button type="button" class="admin-btn admin-btn-primary" id="addPhotoBtn" hidden>＋ Add photo</button>
+                        <button type="button" class="admin-btn" id="addPhotoBtn" hidden>＋ Add photo</button>
                     </div>
                     <div class="gallery-grid" id="galleryGrid">
-                        <div class="gallery-loading">Loading photos... 🐱</div>
+                        <div class="gallery-loading">Loading photos…</div>
                     </div>
                 </div>
             </section>
 
             <section class="page-section" id="section-draw">
                 <header class="section-header">
-                    <h2 class="section-title">🎨 Draw</h2>
+                    <h2 class="section-title">Draw</h2>
                     <p class="section-subtitle">A little paper for the two of us.</p>
                 </header>
                 <div class="container">
@@ -287,16 +300,14 @@
 
             <section class="page-section" id="section-voice">
                 <header class="section-header">
-                    <h2 class="section-title">🎙️ Voice</h2>
+                    <h2 class="section-title">Voice</h2>
                     <p class="section-subtitle">Little messages, in our own voices.</p>
                 </header>
                 <div class="container">
-                    <div class="admin-row">
-                        <button type="button" class="admin-btn admin-btn-primary" id="recordVoiceBtn" hidden>🎙️ Record</button>
-                    </div>
-                    <div class="voice-tools" id="voiceTools" hidden>
+                    <div class="voice-tools">
+                        <button type="button" class="voice-record" id="recordVoiceBtn" hidden>Record</button>
                         <div class="voice-chips" id="voiceChips" role="group" aria-label="Filter by sender"></div>
-                        <select class="voice-sort" id="voiceSort" aria-label="Sort recordings">
+                        <select class="voice-sort" id="voiceSort" aria-label="Sort recordings" hidden>
                             <option value="newest">Newest first</option>
                             <option value="oldest">Oldest first</option>
                             <option value="longest">Longest first</option>
@@ -304,7 +315,7 @@
                         </select>
                     </div>
                     <ul class="voice-list" id="voiceList">
-                        <li class="voice-empty">Loading recordings… 🎙️</li>
+                        <li class="voice-empty">Loading recordings…</li>
                     </ul>
                 </div>
             </section>
@@ -352,18 +363,7 @@
         </div>
     </div>
 
-    <div class="more-sheet" id="moreSheet" hidden>
-        <button class="nav-btn" data-section="apps">
-            <span class="nav-icon">📱</span>
-            <span class="nav-label">Apps</span>
-        </button>
-        <button class="nav-btn" data-section="voice">
-            <span class="nav-icon">🎙️</span>
-            <span class="nav-label">Voice</span>
-        </button>
-    </div>
-
-    <nav class="bottom-nav">
+    <nav class="bottom-nav" aria-label="Sections">
         <button class="nav-btn active" data-section="home">
             <span class="nav-icon">🏠</span>
             <span class="nav-label">Home</span>
@@ -372,17 +372,21 @@
             <span class="nav-icon">💌</span>
             <span class="nav-label">Letters</span>
         </button>
-        <button class="nav-btn" data-section="gallery">
-            <span class="nav-icon">🐱</span>
-            <span class="nav-label">Gallery</span>
+        <button class="nav-btn" data-section="voice">
+            <span class="nav-icon">🎙️</span>
+            <span class="nav-label">Voice</span>
         </button>
         <button class="nav-btn" data-section="draw">
             <span class="nav-icon">🎨</span>
             <span class="nav-label">Draw</span>
         </button>
-        <button class="nav-btn" id="moreBtn" data-sections="apps voice" aria-haspopup="true" aria-expanded="false" aria-controls="moreSheet">
-            <span class="nav-icon">⋯</span>
-            <span class="nav-label">More</span>
+        <button class="nav-btn" data-section="gallery">
+            <span class="nav-icon">🐱</span>
+            <span class="nav-label">Gallery</span>
+        </button>
+        <button class="nav-btn" data-section="apps">
+            <span class="nav-icon">📱</span>
+            <span class="nav-label">Apps</span>
         </button>
     </nav>
 

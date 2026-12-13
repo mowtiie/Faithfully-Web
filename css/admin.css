@@ -6,11 +6,22 @@
 
 .admin-row:has(.admin-btn[hidden]) { display: none; }
 
+#section-apps .admin-row {
+    max-width: 960px;
+    margin-inline: auto;
+}
+
 .admin-bar {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
     margin: 14px 4px 0;
+}
+
+.admin-bar:not(.admin-bar-card) {
+    padding: 8px;
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-md);
 }
 
 .admin-bar-card { margin: 0 4px; }
@@ -98,10 +109,8 @@
 .editor-label {
     display: block;
     margin-bottom: 6px;
-    font-size: 12px;
+    font-size: var(--fs-xs);
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 1px;
     color: var(--text-muted);
 }
 
@@ -338,6 +347,8 @@ textarea.editor-input {
 }
 
 .admin-row-center {
+    flex-wrap: wrap;
+    gap: 8px;
     justify-content: center;
     margin: 24px 0 0;
 }
@@ -358,10 +369,8 @@ textarea.editor-input {
 
 .backup-heading {
     margin: 0;
-    font-size: 12px;
+    font-size: var(--fs-xs);
     font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 1px;
     color: var(--text-muted);
 }
 
@@ -393,14 +402,3 @@ textarea.editor-input {
 }
 
 .backup-restore[hidden] { display: none; }
-
-.anniversary-wrapper > .card-edit,
-.countdown-wrapper > .card-edit {
-    position: absolute;
-    top: 14px;
-    right: 14px;
-    z-index: 2;
-    min-height: 30px;
-    padding: 0 12px;
-    font-size: 12px;
-}

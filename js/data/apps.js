@@ -12,7 +12,7 @@ export const APPS = [
     {
         name:        "Faithfully",
         tagline:     "Your written thoughts, gently coming back to you",
-        description: "Because some thoughts deserve to be revisited, not just remembered. Faithfully is a quiet companion to Faithful — a place where the little notes you've written can come back to you gently, in the moments you'd love to hear them again. Made so you'll never feel like anything you felt is lost. 🌻",
+        description: "Because some thoughts deserve to be revisited, not just remembered. Faithfully is a quiet companion to Faithful, a place where the little notes you've written can come back to you gently, in the moments you'd love to hear them again. Made so you'll never feel like anything you felt is lost. 🌻",
         icon:        "🌻",
         iconImage:   "./icons/faithfully.png",
         version:     "v1.0",

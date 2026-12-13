@@ -24,7 +24,7 @@ function paintReader(keepScroll) {
     const meta  = chapterMeta[chapterId];
 
     document.getElementById('readerEyebrow').textContent =
-        meta ? chapterEyebrow(meta.number) + ' · ' + meta.title : '';
+        meta ? chapterEyebrow(meta.number) + ', ' + meta.title : '';
     document.getElementById('readerTitle').textContent = card.title || '';
     paintReaderBody(card.message || '');
 

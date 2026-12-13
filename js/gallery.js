@@ -19,7 +19,7 @@ export function loadGallery() {
         return;
     }
 
-    grid.innerHTML = '<div class="gallery-loading">Loading photos... 🐱</div>';
+    grid.innerHTML = '<div class="gallery-loading">Loading photos…</div>';
 
     galleryUnsub = db.collection('gallery')
         .orderBy('order', 'asc')
@@ -28,7 +28,7 @@ export function loadGallery() {
             snapshot.forEach(doc => photos.push({ id: doc.id, ...doc.data() }));
             renderGallery(photos);
         }, err => {
-            grid.innerHTML = '<div class="gallery-empty">Could not load gallery.</div>';
+            grid.innerHTML = '<div class="gallery-empty">Photos didn\'t load. Check your connection and refresh the page.</div>';
             console.error(err);
         });
 }
@@ -40,13 +40,12 @@ function renderGallery(list) {
     setLightboxPhotos(photos);
 
     if (photos.length === 0) {
-        grid.innerHTML = '<div class="gallery-empty">No photos yet. 🐱</div>';
+        grid.innerHTML = '<div class="gallery-empty">No photos yet.</div>';
         return;
     }
 
     grid.innerHTML = photos.map((photo, i) => `
         <button type="button" class="gallery-item" data-index="${i}"
-                style="animation-delay:${Math.min(i, 12) * 0.04}s"
                 aria-label="${escapeAttr(photo.caption || 'Open photo ' + (i + 1))}">
             <div class="gallery-skeleton skeleton"></div>
             <img src="${escapeAttr(photo.thumbnailUrl || photo.imageUrl)}" alt="" loading="lazy">

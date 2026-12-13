@@ -22,7 +22,9 @@ export function initThemeToggle() {
     function applyTheme(isDark) {
         document.body.classList.toggle('dark-mode', isDark);
         themeIcon.textContent = isDark ? '☀️' : '🌙';
-        themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+        const label = isDark ? 'Light theme' : 'Dark theme';
+        document.getElementById('themeLabel').textContent = label;
+        themeToggle.setAttribute('aria-label', 'Switch to ' + label.toLowerCase());
     }
 
     applyTheme(saved ? saved === 'dark' : systemDark.matches);
@@ -46,40 +48,25 @@ export function initDrawerCollapse() {
     const btn = document.getElementById('drawerCollapseBtn');
     if (!btn) return;
 
-    if (localStorage.getItem('drawerCollapsed') === 'true') {
-        document.body.classList.add('drawer-collapsed');
+    function sync() {
+        const collapsed = document.body.classList.contains('drawer-collapsed');
+        btn.setAttribute('aria-expanded', String(!collapsed));
+        btn.setAttribute('aria-label', collapsed ? 'Expand sidebar' : 'Collapse sidebar');
     }
+
+    sync();
 
     btn.addEventListener('click', () => {
         const collapsed = document.body.classList.toggle('drawer-collapsed');
         localStorage.setItem('drawerCollapsed', collapsed);
-    });
-}
-
-export function initMoreMenu() {
-    const button = document.getElementById('moreBtn');
-    const sheet  = document.getElementById('moreSheet');
-    if (!button || !sheet) return;
-
-    function setOpen(open, restoreFocus = false) {
-        sheet.hidden = !open;
-        button.setAttribute('aria-expanded', String(open));
-        if (open) sheet.querySelector('.nav-btn').focus();
-        else if (restoreFocus) button.focus();
-    }
-
-    button.addEventListener('click', () => setOpen(sheet.hidden));
-    sheet.addEventListener('click', () => setOpen(false));
-
-    document.addEventListener('click', e => {
-        if (!sheet.hidden && !sheet.contains(e.target) && !button.contains(e.target)) setOpen(false);
+        sync();
     });
 
-    document.addEventListener('keydown', e => {
-        if (e.key === 'Escape' && !sheet.hidden) setOpen(false, true);
+    window.matchMedia('(min-width: 769px) and (max-width: 1000px)').addEventListener('change', e => {
+        if (localStorage.getItem('drawerCollapsed') !== null) return;
+        document.body.classList.toggle('drawer-collapsed', e.matches);
+        sync();
     });
-
-    window.addEventListener('scroll', () => { if (!sheet.hidden) setOpen(false); }, { passive: true });
 }
 
 export function initBottomNavScroll() {

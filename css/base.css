@@ -36,6 +36,17 @@
     --shadow-md: 0 2px 4px rgba(90, 69, 21, 0.06), 0 10px 28px rgba(90, 69, 21, 0.10);
     --shadow-lg: 0 4px 8px rgba(90, 69, 21, 0.08), 0 24px 60px rgba(90, 69, 21, 0.18);
 
+    --paper-surface: #fffefa;
+    --paper-shadow:  0 1px 2px rgba(90, 69, 21, 0.10), 0 12px 30px -8px rgba(90, 69, 21, 0.20);
+    --panel-surface: #fffdf7;
+
+    --fs-xs:      13px;
+    --fs-sm:      15px;
+    --fs-md:      17px;
+    --fs-lg:      22px;
+    --fs-xl:      30px;
+    --fs-display: clamp(34px, 5vw, 46px);
+
     --radius-sm:   10px;
     --radius-md:   16px;
     --radius-lg:   24px;
@@ -48,17 +59,18 @@
     --ease:     cubic-bezier(0.4, 0, 0.2, 1);
     --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
-    --drawer-w:           232px;
-    --drawer-w-collapsed: 76px;
+    --drawer-w:           216px;
+    --drawer-w-collapsed: 84px;
 }
 
 body {
     font-family: var(--font-body);
     color: var(--text);
     background-color: var(--bg);
-    background-image:
+    --page-image:
         radial-gradient(ellipse 80% 55% at 50% -12%, var(--glow), transparent 70%),
         linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+    background-image: var(--page-image);
     background-attachment: fixed;
     min-height: 100vh;
     overflow-x: hidden;
@@ -72,11 +84,6 @@ body.dark-mode { color-scheme: dark; }
 @keyframes fadeIn {
     from { opacity: 0; }
     to   { opacity: 1; }
-}
-
-@keyframes pulse {
-    0%, 100% { transform: scale(1); }
-    50%      { transform: scale(1.1); }
 }
 
 @keyframes cardAppear {

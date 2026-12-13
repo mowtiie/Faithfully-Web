@@ -116,9 +116,9 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     padding: clamp(44px, 6vw, 60px) clamp(22px, 6vw, 64px) 28px;
-    background: linear-gradient(180deg, var(--surface-raised) 0%, var(--surface) 100%);
+    background: var(--paper-surface);
     border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-md);
     box-shadow: var(--shadow-lg);
     animation: paperIn 0.45s var(--ease-out);
 }
@@ -139,10 +139,9 @@
 .reader-eyebrow {
     padding-right: 48px;
     margin-bottom: 12px;
-    font-size: 12px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 2px;
+    font-family: var(--font-display);
+    font-size: var(--fs-sm);
+    font-style: italic;
     color: var(--text-muted);
 }
 
@@ -204,10 +203,9 @@
 
 .reader-sign-label {
     display: block;
-    font-size: 12px;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
+    font-family: var(--font-display);
+    font-size: var(--fs-sm);
+    font-style: italic;
     color: var(--text-muted);
 }
 
