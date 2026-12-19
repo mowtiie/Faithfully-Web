@@ -5,6 +5,7 @@ import { letterStore, chapterMeta, chapterList, chapterEyebrow } from './letter-
 import { chapterBarHtml, itemBarHtml } from './letters-admin.js';
 import { openLetter, refreshReader } from './reader.js';
 import { escapeHtml, escapeAttr } from './ui.js';
+import { onHomeSettings } from './home.js';
 
 const LETTERS_SKELETON = `
     <div class="chapter-block" aria-hidden="true">
@@ -167,7 +168,23 @@ function renderChapterCards(grid, cards, chapterId) {
     refreshReader(chapterId);
 }
 
+const BANNER_DISMISSED_KEY = 'lettersBannerDismissed';
+
+function renderBanner(settings) {
+    const text = settings && typeof settings.lettersBanner === 'string' ? settings.lettersBanner.trim() : '';
+    const banner = document.getElementById('lettersBanner');
+    banner.hidden = !text || localStorage.getItem(BANNER_DISMISSED_KEY) === text;
+    document.getElementById('lettersBannerText').textContent = text;
+}
+
 export function initLetters() {
+    document.getElementById('lettersBannerClose').addEventListener('click', () => {
+        // Remembering the text itself lets a new message show again after an older one was closed.
+        localStorage.setItem(BANNER_DISMISSED_KEY, document.getElementById('lettersBannerText').textContent);
+        document.getElementById('lettersBanner').hidden = true;
+    });
+    onHomeSettings(renderBanner);
+
     document.getElementById('chaptersContainer').addEventListener('click', e => {
         const toggle = e.target.closest('.chapter-toggle');
         if (toggle) {

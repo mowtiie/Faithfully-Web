@@ -16,9 +16,14 @@ const DAY_MS = 1000 * 60 * 60 * 24;
 let settings = null;
 let settingsResolved = false;
 let settingsUnsub = null;
+const settingsListeners = [];
 
 export function getHomeState() {
     return { settings, defaults: HOME_MOCK };
+}
+
+export function onHomeSettings(fn) {
+    settingsListeners.push(fn);
 }
 
 function homeContent() {
@@ -56,6 +61,10 @@ function getAnniversaryStart() {
     return new Date(stored);
 }
 
+function getAnniversaryEnd() {
+    return authMode === 'authed' ? toDate(settings && settings.anniversaryEnd) : null;
+}
+
 function setMultiline(el, text) {
     el.textContent = '';
     text.split(/<br\s*\/?>|\n/).forEach((line, i) => {
@@ -78,9 +87,12 @@ function renderHomeContent() {
 
     document.getElementById('countdownBlocks').style.display   = 'flex';
     document.getElementById('countdownBirthday').style.display = 'none';
+    document.querySelector('.countdown-wrapper').hidden = Boolean(getAnniversaryEnd());
 }
 
 function countdownTick() {
+    if (getAnniversaryEnd()) return;
+
     const diff = getCountdownTarget() - new Date();
 
     if (diff <= 0) {
@@ -111,7 +123,7 @@ function anniversaryTick() {
         return;
     }
 
-    const diff = new Date() - start;
+    const diff = (getAnniversaryEnd() || new Date()) - start;
     days.textContent = diff < 0 ? '0' : Math.floor(diff / DAY_MS);
 }
 
@@ -119,6 +131,7 @@ function refreshHome() {
     renderHomeContent();
     countdownTick();
     anniversaryTick();
+    settingsListeners.forEach(fn => fn(authMode === 'authed' ? settings : null));
 }
 
 function watchSettings(mode) {

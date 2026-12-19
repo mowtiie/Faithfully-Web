@@ -4,6 +4,7 @@ import { letterStore, chapterList } from './letter-store.js';
 import { openEditor, confirmDialog, notice, nextOrder, reorder, attempt } from './admin.js';
 import { toDateInput, parseDateInput } from './date-fields.js';
 import { escapeAttr } from './ui.js';
+import { getHomeState } from './home.js';
 
 function dateLabel(date) {
     return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
@@ -169,9 +170,29 @@ function onAdminClick(e) {
     }
 }
 
+function editBanner() {
+    const { settings } = getHomeState();
+    const current = (settings && settings.lettersBanner) || '';
+
+    openEditor({
+        title: 'Edit the letters banner',
+        fields: [
+            { name: 'banner', label: 'Message (leave empty to hide the banner)', type: 'textarea', rows: 5, value: current }
+        ],
+        onSubmit: values => db.collection('settings').doc('home').set({
+            lettersBanner: values.banner || firebase.firestore.FieldValue.delete()
+        }, { merge: true })
+    });
+}
+
 export function initLettersAdmin() {
-    const addBtn = document.getElementById('addChapterBtn');
+    const addBtn    = document.getElementById('addChapterBtn');
+    const bannerBtn = document.getElementById('editBannerBtn');
     addBtn.addEventListener('click', addChapter);
+    bannerBtn.addEventListener('click', editBanner);
     document.getElementById('chaptersContainer').addEventListener('click', onAdminClick);
-    onAuthChange(() => { addBtn.hidden = !isAdmin; });
+    onAuthChange(() => {
+        addBtn.hidden    = !isAdmin;
+        bannerBtn.hidden = !isAdmin;
+    });
 }

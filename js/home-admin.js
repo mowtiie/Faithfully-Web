@@ -13,11 +13,13 @@ function editCounter() {
     const { settings, defaults } = getHomeState();
     const current = settings || {};
     const start   = toDateInput(current.anniversaryStart);
+    const end     = toDateInput(current.anniversaryEnd);
 
     openEditor({
         title: 'Edit the counter',
         fields: [
             { name: 'start', label: 'Counting from', type: 'date', required: true, value: start },
+            { name: 'end', label: 'Ended on (leave empty to keep counting)', type: 'date', value: end },
             { name: 'label', label: 'Label', placeholder: defaults.anniversaryLabel, value: current.anniversaryLabel },
             { name: 'unit', label: 'Unit', placeholder: defaults.anniversaryUnit, value: current.anniversaryUnit }
         ],
@@ -27,6 +29,11 @@ function editCounter() {
                 anniversaryUnit:  textOrDefault(values.unit)
             };
             if (values.start !== start) data.anniversaryStart = stamp(parseDateInput(values.start, 0));
+            if (values.end !== end) {
+                data.anniversaryEnd = values.end
+                    ? stamp(parseDateInput(values.end, 0))
+                    : firebase.firestore.FieldValue.delete();
+            }
             return settingsRef().set(data, { merge: true });
         }
     });

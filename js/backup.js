@@ -8,7 +8,7 @@ const VERSION = 1;
 const IMAGES_DIR = 'images/';
 const AUDIO_DIR = 'audio/';
 const AUDIO_TYPES = { webm: 'audio/webm', m4a: 'audio/mp4', mp4: 'audio/mp4', ogg: 'audio/ogg' };
-const TIMESTAMP_FIELDS = new Set(['date', 'uploadedAt', 'createdAt', 'countdownTarget', 'anniversaryStart']);
+const TIMESTAMP_FIELDS = new Set(['date', 'uploadedAt', 'createdAt', 'countdownTarget', 'anniversaryStart', 'anniversaryEnd']);
 const JSZIP_URL = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
 
 let jszipPromise = null;
