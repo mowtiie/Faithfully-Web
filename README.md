@@ -10,13 +10,15 @@
 
 I started writing letters to someone I cared about. As they piled up, I wanted somewhere with more intention than a notes app, so I built her a website.
 
+That chapter has ended. The site stays as it was, a thank-you for the time we shared.
+
 | ![Home](screenshots/screenshot_1.png) | ![A letter](screenshots/screenshot_2.png) |
 |:---:|:---:|
 | ![Letters](screenshots/screenshot_3.png) | ![Draw](screenshots/screenshot_4.png) |
 
 ## What's inside
 
-- **Home:** the days since we began and a countdown to her birthday
+- **Home:** a day counter, and a countdown that hides once the counter ends
 - **Letters:** organized into chapters
 - **Voice:** short messages we leave each other
 - **Draw:** one paper, taking turns
@@ -41,7 +43,7 @@ Then open `http://localhost:8000`. Without your own Firebase project it runs in 
 
 <div align="center">
 
-Made with 🌻 for someone who already knows it's hers.<br>
-**Her Mowtiie.**
+Made with 🌻 for someone who made those days brighter.<br>
+**Mowtiie.**
 
 </div>
